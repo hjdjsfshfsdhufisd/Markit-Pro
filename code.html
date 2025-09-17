@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Create 3‑Digit Code | MarketPro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar scrolled" aria-label="Primary Navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html#home" aria-label="MarketPro home"><h2>MarketPro</h2></a>
+            </div>
+            <ul class="nav-menu" role="menubar">
+                <li class="nav-item" role="none"><a href="index.html#home" class="nav-link" role="menuitem">Home</a></li>
+                <li class="nav-item" role="none"><a href="index.html#services" class="nav-link" role="menuitem">Services</a></li>
+                <li class="nav-item" role="none"><a href="index.html#contact" class="nav-link" role="menuitem">Contact</a></li>
+            </ul>
+            <div class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay"></div>
+
+    <main class="contact" style="padding-top:140px; min-height:100vh;">
+        <div class="container">
+            <div class="contact-content" style="max-width:900px; margin:0 auto; grid-template-columns: 1fr;">
+                <div class="contact-form" style="background:#0e0f10;">
+                    <h2 style="margin-bottom:1rem; color:#e5e7eb;">Create Your 3‑Digit Code</h2>
+                    <p style="margin-bottom:1.5rem; color:#9ca3af;">No verification needed. Paste your CV/Portfolio URL and generate a code stored on this device.</p>
+
+                    <div class="form-group">
+                        <input type="url" id="codeCvUrl" placeholder="https://example.com/my-cv.pdf" required>
+                    </div>
+                    <button type="button" id="createCodeBtn" class="toolbox-btn" style="width:100%;"><i class="fas fa-wrench"></i> Generate My 3‑Digit Code</button>
+                    <p id="codeCreatedNote" style="margin-top:12px; color:#f5c518; display:none;">Your code: <strong id="codeCreatedText"></strong> — use it later on the Sign In page to open your file.</p>
+
+                    <div id="quickOpen" style="display:none; margin-top:14px;">
+                        <button id="openNowBtn" class="btn btn-primary" style="width:100%;">Open Now</button>
+                    </div>
+
+                    <div id="previewResult" style="margin-top:16px;"></div>
+
+                    <div style="margin-top:1rem; text-align:center;">
+                        <a href="index.html#home" class="nav-link">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2024 MarketPro. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>
+    (function(){
+        const urlInput = document.getElementById('codeCvUrl');
+        const btn = document.getElementById('createCodeBtn');
+        const note = document.getElementById('codeCreatedNote');
+        const text = document.getElementById('codeCreatedText');
+        const quickOpen = document.getElementById('quickOpen');
+        const openNowBtn = document.getElementById('openNowBtn');
+        const preview = document.getElementById('previewResult');
+
+        function loadCodeMap(){ try { return JSON.parse(sessionStorage.getItem('mp_code_map') || '{}'); } catch(e){ return {}; } }
+        function saveCodeMap(map){ try { sessionStorage.setItem('mp_code_map', JSON.stringify(map)); } catch(e){} }
+        function rand3(){ return Math.floor(100 + Math.random()*900); }
+        function sanitizeName(u){ try { const url = new URL(u); return url.hostname; } catch(e){ return 'Your File'; } }
+        function isUrl(u){ return /^https?:\/\//i.test(u); }
+
+        function render(url){
+            preview.innerHTML = '';
+            const frame = document.createElement('iframe');
+            frame.src = url;
+            frame.style.width = '100%';
+            frame.style.height = '520px';
+            frame.style.border = '1px solid rgba(255,255,255,0.12)';
+            frame.style.borderRadius = '12px';
+            frame.loading = 'lazy';
+            preview.appendChild(frame);
+        }
+
+        btn.addEventListener('click', function(){
+            const url = (urlInput.value || '').trim();
+            if (!isUrl(url)) { if (window.showNotification) showNotification('Enter a valid public URL.', 'error'); urlInput.focus(); return; }
+            const code = String(rand3());
+            const map = loadCodeMap();
+            map[code] = { name: sanitizeName(url), url };
+            saveCodeMap(map);
+            text.textContent = code;
+            note.style.display = 'block';
+            quickOpen.style.display = 'block';
+            if (window.showNotification) showNotification(`Your personal code is ${code}.`, 'success');
+            render(url);
+        });
+
+        openNowBtn.addEventListener('click', function(){
+            const url = (urlInput.value || '').trim();
+            if (isUrl(url)) { render(url); if (window.showNotification) showNotification('Opening your file…', 'success'); }
+        });
+    })();
+    </script>
+</body>
+</html>
+

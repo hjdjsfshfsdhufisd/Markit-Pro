@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sign In | MarketPro</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+    <nav class="navbar scrolled" aria-label="Primary Navigation">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <a href="index.html#home" aria-label="MarketPro home"><h2>MarketPro</h2></a>
+            </div>
+            <ul class="nav-menu" role="menubar">
+                <li class="nav-item" role="none"><a href="index.html#home" class="nav-link" role="menuitem">Home</a></li>
+                <li class="nav-item dropdown" role="none">
+                    <a href="index.html#services" class="nav-link dropdown-toggle" role="menuitem" aria-haspopup="true" aria-expanded="false">Services <i class="fas fa-chevron-down caret"></i></a>
+                    <ul class="dropdown-menu" role="menu" aria-label="Services submenu">
+                        <li role="none"><a role="menuitem" href="seo.html" class="dropdown-item"><i class="fas fa-search"></i> SEO Optimization</a></li>
+                        <li role="none"><a role="menuitem" href="social.html" class="dropdown-item"><i class="fas fa-bullhorn"></i> Social Media Marketing</a></li>
+                        <li role="none"><a role="menuitem" href="ppc.html" class="dropdown-item"><i class="fas fa-ad"></i> PPC Advertising</a></li>
+                        <li role="none"><a role="menuitem" href="email.html" class="dropdown-item"><i class="fas fa-envelope"></i> Email Marketing</a></li>
+                        <li role="none"><a role="menuitem" href="content.html" class="dropdown-item"><i class="fas fa-pen-fancy"></i> Content Marketing</a></li>
+                        <li role="none"><a role="menuitem" href="analytics.html" class="dropdown-item"><i class="fas fa-chart-bar"></i> Analytics & Reporting</a></li>
+                    </ul>
+                </li>
+                <li class="nav-item" role="none"><a href="index.html#contact" class="btn btn-cta" role="menuitem">Get Quote</a></li>
+            </ul>
+            <div class="hamburger" aria-label="Menu" aria-expanded="false" aria-controls="primary-menu">
+                <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+    <div class="nav-overlay"></div>
+
+    <main class="contact" style="padding-top:140px; min-height:100vh;">
+        <div class="container">
+            <div class="contact-content" style="max-width:900px; margin:0 auto; grid-template-columns: 1fr;">
+                <div class="contact-form" style="background:#0e0f10;">
+                    <h2 style="margin-bottom:1rem; color:#e5e7eb;">Sign In</h2>
+                    <p style="margin-bottom:1.5rem; color:#9ca3af;">Enter your email or mobile number. We'll send a 6-digit verification code.</p>
+
+                    <form id="signInForm">
+                        <div class="form-group" style="display:flex; gap:12px; align-items:center;">
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                <input type="radio" name="method" value="email" checked>
+                                <span>Email</span>
+                            </label>
+                            <label style="display:flex; align-items:center; gap:8px; cursor:pointer;">
+                                <input type="radio" name="method" value="phone">
+                                <span>Mobile</span>
+                            </label>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" id="identifier" name="identifier" placeholder="you@example.com or +15551234567" required>
+                        </div>
+                        <button type="submit" id="sendCodeBtn" class="btn btn-primary" style="width:100%;">Send Verification Code</button>
+                        <div id="resendRow" style="display:none; margin-top:12px; text-align:right;">
+                            <button type="button" id="resendBtn" class="btn btn-secondary" style="padding:8px 14px;">Resend Code (60s)</button>
+                        </div>
+                    </form>
+
+                    <div id="verifyBlock" style="display:none; margin-top:1.5rem;">
+                        <label for="codeInput" style="display:block; margin-bottom:8px; color:#9ca3af;">Enter 6-digit code</label>
+                        <input type="text" id="codeInput" maxlength="6" class="" placeholder="000000" style="letter-spacing:6px; text-align:center; font-weight:700;">
+                        <button type="button" id="verifyBtn" class="btn btn-primary" style="width:100%; margin-top:12px;">Verify & Continue</button>
+                    </div>
+
+                    <div id="clientCodeBlock" style="display:none; margin-top:1.5rem;">
+                        <label for="clientCode" style="display:block; margin-bottom:8px; color:#9ca3af;">Enter your personal client code</label>
+                        <input type="text" id="clientCode" placeholder="e.g., ACME123" style="text-transform:uppercase;">
+                        <button type="button" id="openClientFileBtn" class="btn btn-primary" style="width:100%; margin-top:12px;">Open My File / CV</button>
+                        <p style="margin-top:8px; color:#6b7280; font-size:0.9rem;">Tip: Your account manager shared this code with you.</p>
+                        <div id="clientFileResult" style="margin-top:1rem;"></div>
+                        <hr style="margin:1.25rem 0; border-color: rgba(255,255,255,0.1);">
+                        <h3 style="margin-bottom:0.5rem; color:#e5e7eb;">Create your personal 3‑digit code</h3>
+                        <p style="margin-bottom:0.5rem; color:#9ca3af;">Paste your CV/Portfolio URL (PDF or public link), then generate a code.</p>
+                        <input type="url" id="cvUrlInput" placeholder="https://example.com/my-cv.pdf" style="width:100%;">
+                        <button type="button" id="generate3Btn" class="toolbox-btn" style="width:100%; margin-top:12px;"><i class="fas fa-wrench"></i> Generate My 3‑Digit Code</button>
+                        <div id="toolboxPanel" class="toolbox-panel">
+                            <div class="toolbox-inner">
+                                <p style="color:#9ca3af; margin-bottom:10px;">Your code is stored locally on this device for privacy. For cross-device access, ask us to enable server storage.</p>
+                                <ul style="color:#9ca3af; padding-left:1rem;">
+                                    <li>Use only public links for previews.</li>
+                                    <li>You can regenerate a new code anytime.</li>
+                                </ul>
+                            </div>
+                        </div>
+                        <p id="generatedCodeNote" style="margin-top:8px; color:#f5c518; display:none;">Your code: <strong id="generatedCodeText"></strong> — save it for later.</p>
+                    </div>
+                    <div style="margin-top:1rem; text-align:center;">
+                        <a href="index.html#home" class="nav-link">Back to Home</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom"><p>&copy; 2024 MarketPro. All rights reserved.</p></div>
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@emailjs/browser@3/dist/email.min.js"></script>
+    <script>
+    (function(){
+        // Config: replace with your actual keys/endpoint to enable real sending
+        const EMAILJS_PUBLIC_KEY = '';
+        const EMAILJS_SERVICE_ID = '';
+        const EMAILJS_TEMPLATE_ID = '';
+        const SMS_API_URL = '';
+
+        if (EMAILJS_PUBLIC_KEY) { try { emailjs.init(EMAILJS_PUBLIC_KEY); } catch(e){} }
+
+        const form = document.getElementById('signInForm');
+        const identifier = document.getElementById('identifier');
+        const verifyBlock = document.getElementById('verifyBlock');
+        const codeInput = document.getElementById('codeInput');
+        const verifyBtn = document.getElementById('verifyBtn');
+        const resendBtn = document.getElementById('resendBtn');
+        const resendRow = document.getElementById('resendRow');
+        const sendBtn = document.getElementById('sendCodeBtn');
+        const clientCodeBlock = document.getElementById('clientCodeBlock');
+        const clientCodeInput = document.getElementById('clientCode');
+        const openClientFileBtn = document.getElementById('openClientFileBtn');
+        const clientFileResult = document.getElementById('clientFileResult');
+        const cvUrlInput = document.getElementById('cvUrlInput');
+        const generate3Btn = document.getElementById('generate3Btn');
+        const generatedCodeNote = document.getElementById('generatedCodeNote');
+        const generatedCodeText = document.getElementById('generatedCodeText');
+
+        let generatedCode = null;
+        let cooldown = 60;
+        let timerId = null;
+
+        function isValidEmail(v){
+            return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
+        }
+        function isValidPhone(v){
+            return /^\+?[0-9\-\s]{7,15}$/.test(v);
+        }
+        function startCooldown(){
+            cooldown = 60;
+            resendBtn.disabled = true;
+            updateResendText();
+            timerId = setInterval(() => {
+                cooldown--;
+                updateResendText();
+                if(cooldown <= 0){
+                    clearInterval(timerId);
+                    resendBtn.disabled = false;
+                    resendBtn.textContent = 'Resend Code';
+                }
+            }, 1000);
+        }
+        function updateResendText(){
+            resendBtn.textContent = `Resend Code (${cooldown}s)`;
+        }
+
+        function generateCode(){
+            generatedCode = ('' + Math.floor(100000 + Math.random()*900000));
+            try { sessionStorage.setItem('mp_verif_code', generatedCode); } catch(e){}
+            return generatedCode;
+        }
+
+        async function sendEmail(destination){
+            if (!EMAILJS_PUBLIC_KEY || !EMAILJS_SERVICE_ID || !EMAILJS_TEMPLATE_ID) return false;
+            try {
+                const params = { to_email: destination, code: generatedCode };
+                await emailjs.send(EMAILJS_SERVICE_ID, EMAILJS_TEMPLATE_ID, params);
+                return true;
+            } catch (e) { return false; }
+        }
+
+        async function sendSms(destination){
+            if (!SMS_API_URL) return false;
+            try {
+                const res = await fetch(SMS_API_URL, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ to: destination, code: generatedCode }) });
+                return res.ok;
+            } catch(e) { return false; }
+        }
+
+        function notify(message, type){ if (typeof showNotification === 'function') { showNotification(message, type); } else { alert(message); } }
+
+        form.addEventListener('submit', async function(e){
+            e.preventDefault();
+            const method = (new FormData(form).get('method')) || 'email';
+            const value = identifier.value.trim();
+            if(method === 'email'){
+                if(!isValidEmail(value)){
+                    showNotification && showNotification('Enter a valid email address.', 'error');
+                    identifier.focus();
+                    return;
+                }
+            } else {
+                if(!isValidPhone(value)){
+                    showNotification && showNotification('Enter a valid phone number.', 'error');
+                    identifier.focus();
+                    return;
+                }
+            }
+
+            sendBtn.disabled = true;
+            const code = generateCode();
+            let sent = false;
+            if (method === 'email') {
+                sent = await sendEmail(value);
+            } else {
+                sent = await sendSms(value);
+            }
+            if (!sent) {
+                notify(`Test code for ${value}: ${generatedCode}`, 'success');
+            } else {
+                notify(`Verification code sent to ${value}`, 'success');
+            }
+            verifyBlock.style.display = 'block';
+            resendRow.style.display = 'block';
+            startCooldown();
+            setTimeout(() => { sendBtn.disabled = false; }, 1500);
+        });
+
+        resendBtn.addEventListener('click', async function(){
+            if(resendBtn.disabled) return;
+            const value = identifier.value.trim();
+            if(!value) return;
+            generateCode();
+            const method = (new FormData(form).get('method')) || 'email';
+            let sent = false;
+            if (method === 'email') { sent = await sendEmail(value); } else { sent = await sendSms(value); }
+            if (!sent) { notify(`Test code for ${value}: ${generatedCode}`, 'success'); } else { notify(`Verification code re-sent to ${value}`, 'success'); }
+            startCooldown();
+        });
+
+        verifyBtn.addEventListener('click', function(){
+            const input = (codeInput.value || '').replace(/\D/g,'');
+            const expected = generatedCode || sessionStorage.getItem('mp_verif_code');
+            if(input.length !== 6){
+                showNotification && showNotification('Please enter the 6-digit code.', 'error');
+                codeInput.focus();
+                return;
+            }
+            if(input !== expected){
+                showNotification && showNotification('Incorrect code. Please try again.', 'error');
+                codeInput.focus();
+                return;
+            }
+            showNotification && showNotification('Verified successfully! Enter your client code to view your file.', 'success');
+            try { sessionStorage.setItem('mp_verified', '1'); } catch(e){}
+            clientCodeBlock.style.display = 'block';
+            clientCodeInput && clientCodeInput.focus();
+        });
+
+        // Demo mapping of client codes to files/CVs (replace with your real links)
+        const clientResources = {
+            'ACME123': { name: 'John Doe CV', url: 'https://www.w3.org/WAI/ER/tests/xhtml/testfiles/resources/pdf/dummy.pdf' },
+            'BETA456': { name: 'Jane Smith Portfolio', url: 'https://www.africau.edu/images/default/sample.pdf' }
+        };
+
+        function loadCodeMap(){
+            try { return JSON.parse(sessionStorage.getItem('mp_code_map') || '{}'); } catch(e){ return {}; }
+        }
+        function saveCodeMap(map){
+            try { sessionStorage.setItem('mp_code_map', JSON.stringify(map)); } catch(e){}
+        }
+        function getResourceForCode(code){
+            const local = loadCodeMap();
+            return local[code] || clientResources[code];
+        }
+
+        function isSafeUrl(u){ return /^https?:\/\//i.test(u); }
+
+        function renderClientFile(resource){
+            clientFileResult.innerHTML = '';
+            if (!resource || !resource.url || !isSafeUrl(resource.url)) {
+                clientFileResult.innerHTML = '<p style="color:#ef4444;">No file found for this code.</p>';
+                return;
+            }
+            const title = document.createElement('h3');
+            title.textContent = resource.name || 'Your File';
+            title.style.marginBottom = '0.5rem';
+            const link = document.createElement('a');
+            link.href = resource.url;
+            link.target = '_blank';
+            link.rel = 'noopener noreferrer';
+            link.className = 'btn btn-secondary';
+            link.textContent = 'Open in new tab';
+            const frame = document.createElement('iframe');
+            frame.src = resource.url;
+            frame.style.width = '100%';
+            frame.style.height = '520px';
+            frame.style.border = '1px solid rgba(255,255,255,0.12)';
+            frame.style.borderRadius = '12px';
+            frame.loading = 'lazy';
+            clientFileResult.appendChild(title);
+            clientFileResult.appendChild(link);
+            clientFileResult.appendChild(document.createElement('div')).style.height = '10px';
+            clientFileResult.appendChild(frame);
+        }
+
+        openClientFileBtn.addEventListener('click', function(){
+            const verified = sessionStorage.getItem('mp_verified') === '1';
+            if (!verified) { notify('Please verify your code first.', 'error'); return; }
+            const key = (clientCodeInput.value || '').trim().toUpperCase();
+            if (!key) { notify('Enter your client code.', 'error'); return; }
+            const resource = getResourceForCode(key);
+            if (!resource) { notify('Client code not found. Please check with your account manager.', 'error'); clientFileResult.innerHTML = ''; return; }
+            renderClientFile(resource);
+            notify('Loading your file…', 'success');
+        });
+
+        function rand3(){ return Math.floor(100 + Math.random()*900); }
+        function sanitizeName(u){ try { const url = new URL(u); return url.hostname; } catch(e){ return 'Your File'; } }
+        generate3Btn.addEventListener('click', function(){
+            const verified = sessionStorage.getItem('mp_verified') === '1';
+            if (!verified) { notify('Please verify first to create a personal code.', 'error'); return; }
+            const url = (cvUrlInput.value || '').trim();
+            if (!/^https?:\/\//i.test(url)) { notify('Enter a valid public URL to your CV/portfolio.', 'error'); cvUrlInput.focus(); return; }
+            const code = String(rand3());
+            const map = loadCodeMap();
+            map[code] = { name: sanitizeName(url), url };
+            saveCodeMap(map);
+            generatedCodeText.textContent = code;
+            generatedCodeNote.style.display = 'block';
+            clientCodeInput.value = code;
+            notify(`Your personal code is ${code}. Use it anytime on this device.`, 'success');
+            const panel = document.getElementById('toolboxPanel');
+            panel && panel.classList.add('open');
+        });
+    })();
+    </script>
+</body>
+</html>
+
